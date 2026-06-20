@@ -1,0 +1,203 @@
+
+
+.maint{padding:56px 0;background:var(--light); margin:50px 66px;border-radius:18px;}
+.maint .container{max-width:880px;}
+
+/* العنوان */
+.maint-head{text-align:center;margin-bottom:28px;}
+.maint-badge{display:inline-block;background:var(--red-light);color:var(--red);font-weight:700;font-size:13px;padding:5px 14px;border-radius:999px;margin-bottom:12px;}
+.maint-title{font-size:30px;font-weight:800;color:var(--dark);margin-bottom:6px;}
+.maint-sub{color:var(--gray);font-size:15px;}
+
+/* مبدّل النوع */
+.maint-switch{display:flex;gap:8px;background:var(--white);border:1px solid var(--border);border-radius:14px;padding:6px;max-width:520px;margin:0 auto 22px;}
+.maint-switch-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:none;background:transparent;color:var(--gray);font-family:inherit;font-size:15px;font-weight:700;padding:12px;border-radius:10px;cursor:pointer;transition:all .2s;}
+.maint-switch-btn:hover{color:var(--red);}
+.maint-switch-btn.is-active{background:var(--red);color:var(--white);box-shadow:0 6px 16px rgba(209,0,0,.25);}
+
+/* النموذج */
+.maint-form{background:var(--white);border:1px solid var(--border);border-radius:18px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,.04);}
+.maint-block{margin-bottom:22px;}
+.maint-block.is-hidden{display:none;}
+.maint-label{display:block;font-weight:700;font-size:14px;color:var(--dark);margin-bottom:10px;}
+.maint-label .req{color:var(--red);}
+
+/* خيارات عدد الكاميرات */
+.maint-options{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.maint-option{cursor:pointer;}
+.maint-option input{position:absolute;opacity:0;width:0;height:0;}
+.maint-option-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:18px 8px;border:2px solid var(--border);border-radius:12px;background:var(--white);transition:all .2s;}
+.maint-option-card strong{font-size:26px;font-weight:800;color:var(--dark);line-height:1;}
+.maint-option-card small{font-size:12px;color:var(--gray);}
+.maint-option input:checked + .maint-option-card{border-color:var(--red);background:var(--red-light);}
+.maint-option input:checked + .maint-option-card strong{color:var(--red);}
+.maint-option input:focus-visible + .maint-option-card{outline:2px solid var(--red);outline-offset:2px;}
+
+/* الحقول */
+.maint-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.maint-field{display:flex;flex-direction:column;}
+.maint-field-full{grid-column:1 / -1;}
+.maint-form input,
+.maint-textarea{width:100%;border:2px solid var(--border);border-radius:10px;padding:12px 14px;font-family:inherit;font-size:14px;color:var(--dark);background:var(--white);transition:border-color .2s;}
+.maint-form input::placeholder,
+.maint-textarea::placeholder{color:#9ca3af;}
+.maint-form input:focus,
+.maint-textarea:focus{outline:none;border-color:var(--red);}
+.maint-textarea{resize:vertical;min-height:110px;}
+.maint-form input.invalid,
+.maint-textarea.invalid{border-color:var(--red);background:#fff5f5;}
+
+/* تنبيه الحالة */
+.maint-alert{display:none;margin:18px 0 0;padding:12px 16px;border-radius:10px;font-size:14px;font-weight:600;}
+.maint-alert.show{display:block;}
+.maint-alert.success{background:#e8f7ee;color:#157347;border:1px solid #b6e3c6;}
+.maint-alert.error{background:var(--red-light);color:var(--red-dark);border:1px solid #f3c2c2;}
+
+/* زر الإرسال */
+.maint-submit{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:20px;background:var(--red);color:var(--white);border:none;border-radius:12px;padding:15px;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;transition:background .2s;}
+.maint-submit:hover{background:var(--red-dark);}
+.maint-submit:disabled{opacity:.7;cursor:not-allowed;}
+.maint-spinner{display:none;animation:maint-spin .8s linear infinite;}
+.maint-submit.loading .maint-spinner{display:block;}
+.maint-submit.loading .maint-submit-text{opacity:.85;}
+@keyframes maint-spin{to{transform:rotate(360deg);}}
+
+/* موبايل */
+@media(max-width:640px){
+
+  .maint{padding:36px 0; margin:50px 26px;}
+  .maint-title{font-size:24px;}
+  .maint-form{padding:20px;}
+  .maint-grid{grid-template-columns:1fr;}
+  .maint-options{grid-template-columns:repeat(2,1fr);}
+  .maint-switch-btn{font-size:14px;padding:10px;}
+}
+
+
+
+/* ===== Success Modal ===== */
+.maint-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 0.3s ease-out;
+  overflow: hidden;           /* ✅ أضفت هالخط */
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.maint-success-modal {
+  max-width: 480px;
+  width: 90%;
+  background: var(--white);
+  border-radius: 16px;
+  padding: 46px 30px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.maint-check {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #16a34a;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 22px;
+}
+
+.maint-success-modal h2 {
+  font-size: 24px;
+  font-weight: 900;
+  margin-bottom: 14px;
+  color: var(--dark);
+}
+
+.maint-success-modal p {
+  font-size: 15px;
+  margin-bottom: 8px;
+  color: var(--dark);
+}
+
+.maint-success-modal strong {
+  font-weight: 700;
+}
+
+.maint-success-note {
+  color: #6b7280;
+  line-height: 1.7;
+  margin-top: 10px;
+  margin-bottom: 26px;
+}
+
+.maint-modal-btn {
+ display: block;
+    width: 100%;
+    background: var(--red);
+    color: var(--white);
+    text-align: center;
+    padding: 15px;
+    border-radius: 30px;
+    font-weight: 800;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    transition: background .2s;
+
+    max-width: 260px;
+    margin: 26px auto 0;
+}
+
+.maint-modal-btn:hover {
+  background-color: #dc2626 !important;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .maint-success-modal {
+    padding: 20px 15px;         /* ✅ قلل الـ padding */
+    margin: auto 10px;          /* ✅ أضفت margin للأمان */
+  }
+
+  .maint-success-modal h2 {
+    font-size: 20px;
+  }
+
+  .maint-check {
+    width: 70px;
+    height: 70px;
+  }
+
+  .maint-check svg {
+    width: 40px;
+    height: 40px;
+  }
+}

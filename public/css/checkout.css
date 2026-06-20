@@ -1,0 +1,6 @@
+@media (max-width: 760px) {
+    .header {
+        position: static !important;
+        top: 0px !important;
+    }
+}
